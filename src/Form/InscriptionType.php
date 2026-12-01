@@ -11,6 +11,8 @@ use Symfony\Component\Form\Extension\Core\Type\TelType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\Length;
 
 class InscriptionType extends AbstractType
 {
@@ -19,15 +21,15 @@ class InscriptionType extends AbstractType
         $builder
             ->add('id_utilisateur', TextType::class)
             ->add('email', EmailType::class)
-            ->add('mot_de_passe', PasswordType::class)
             ->add('nom', TextType::class)
             ->add('prenom', TextType::class)
             ->add('telephone', TextType::class)
-            ->add('role', ChoiceType::class, [
-                'choices' => [
-                    'Administrateur' => 'ROLE_ADMIN',
-                    'Entraineur' => 'ROLE_COACH',
-                    'Utilisateur' => 'ROLE_USER',
+            ->add('plainPassword', PasswordType::class, [
+                'mapped' => false,
+                'label' => 'Mot de passe',
+                'constraints' => [
+                    new NotBlank(message: 'Saisis un mot de passe.'),
+                    new Length(min: 8, minMessage: '8 caractères minimum.'),
                 ],
             ]);
     }
