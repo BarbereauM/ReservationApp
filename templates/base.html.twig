@@ -4,6 +4,7 @@
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
         <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link rel=stylesheet href="{{ asset('nav.css') }}" >
         {% block stylesheets %}
         {% endblock %}
 
@@ -19,6 +20,44 @@
         {% endif %}
     </head>
     <body>
+        <header>
+            <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav mr-auto">
+                    <li class="nav-item active">
+                        <a class="nav-link" href="#">Home <span class="sr-only"></span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Autre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Reservation</a>
+                    </li>
+                    {% if not app.user %}
+                        <li class="nav-item">
+                            <a class="nav-link disabled" href="login">Connexion</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link disabled" href="inscription">Inscription</a>
+                        </li>
+                    {% endif %}
+                    {% if app.user %}
+                        <div class="space_nav">
+                            <li class="nav-item" style="display: block;color: white;text-align: center;padding: 14px 16px;text-decoration: none;">
+                                Bonjour {{ app.user.email }}
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link disabled" href="modification">Modification</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link disabled" href="logout">Deconnexion</a>
+                            </li>
+                        </div>
+                    {% endif %}
+                    </ul>
+                </div>
+            </nav>
+        </header>
         {% block body %}{% endblock %}
     </body>
 </html>
