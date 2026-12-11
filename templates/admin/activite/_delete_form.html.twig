@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('app_admin_activite_delete', {'id': activite.id}) }}"
+      onsubmit="return confirm('Supprimer « {{ activite.nom|e('js') }} » ? Ses séances et réservations seront aussi supprimées.');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ activite.id) }}">
+    <button class="bouton bouton-danger">Supprimer l'activité</button>
+</form>

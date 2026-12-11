@@ -11,22 +11,37 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: ActiviteRepository::class)]
 class Activite
 {
+    public const TYPES = [
+        'Tennis' => 'tennis',
+        'Yoga' => 'yoga',
+        'Natation' => 'natation',
+        'Fitness' => 'fitness',
+        'Autre' => 'autre',
+    ];
+
+    public const NIVEAUX = [
+        'Tous niveaux' => 'tous',
+        'Débutant' => 'debutant',
+        'Intermédiaire' => 'intermediaire',
+        'Avancé' => 'avance',
+    ];
+
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $id_activite = null;
-
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type: Types::TEXT)]
     private ?string $description = null;
 
-    #[ORM\Column]
-    private ?int $niveau = null;
+    #[ORM\Column(length: 30)]
+    private ?string $type = null;
+
+    #[ORM\Column(length: 30)]
+    private ?string $niveau = null;
 
     #[ORM\Column]
     private ?int $capacite_max = null;
@@ -34,8 +49,9 @@ class Activite
     #[ORM\Column]
     private ?float $prix = null;
 
-    #[ORM\Column(type: Types::TIME_MUTABLE)]
-    private ?\DateTime $duree = null;
+    /** Durée d'une séance, en minutes */
+    #[ORM\Column]
+    private ?int $duree = null;
 
     /**
      * @var Collection<int, Entraineur>
@@ -58,18 +74,6 @@ class Activite
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function getIdActivite(): ?int
-    {
-        return $this->id_activite;
-    }
-
-    public function setIdActivite(int $id_activite): static
-    {
-        $this->id_activite = $id_activite;
-
-        return $this;
     }
 
     public function getNom(): ?string
@@ -96,12 +100,24 @@ class Activite
         return $this;
     }
 
-    public function getNiveau(): ?int
+    public function getType(): ?string
+    {
+        return $this->type;
+    }
+
+    public function setType(string $type): static
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    public function getNiveau(): ?string
     {
         return $this->niveau;
     }
 
-    public function setNiveau(int $niveau): static
+    public function setNiveau(string $niveau): static
     {
         $this->niveau = $niveau;
 
@@ -132,12 +148,12 @@ class Activite
         return $this;
     }
 
-    public function getDuree(): ?\DateTime
+    public function getDuree(): ?int
     {
         return $this->duree;
     }
 
-    public function setDuree(\DateTime $duree): static
+    public function setDuree(int $duree): static
     {
         $this->duree = $duree;
 
@@ -199,5 +215,10 @@ class Activite
         }
 
         return $this;
+    }
+
+    public function __toString(): string
+    {
+        return (string) $this->nom;
     }
 }

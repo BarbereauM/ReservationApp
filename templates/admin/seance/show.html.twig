@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Séance{% endblock %}
+
+{% block body %}
+{% set inscrits = seance.reservations|filter(r => r.statut == 'confirmee')|length %}
+<div class="page">
+    <h1>{{ seance.comporter ? seance.comporter.nom : 'Séance' }}</h1>
+
+    <table class="table">
+        <tbody>
+            <tr><th>Date de début</th><td>{{ seance.dateDebut ? seance.dateDebut|date('d/m/Y') : '—' }}</td></tr>
+            <tr><th>Date de fin</th><td>{{ seance.dateFin ? seance.dateFin|date('d/m/Y') : '—' }}</td></tr>
+            <tr><th>Entraîneur</th><td>{{ seance.animer ?? '—' }}</td></tr>
+            <tr><th>Statut</th><td>{% if seance.statut %}<span class="badge badge-ok">Planifiée</span>{% else %}<span class="badge badge-annule">Annulée</span>{% endif %}</td></tr>
+            <tr>
+                <th>Inscrits</th>
+                <td>
+                    {{ inscrits }} / {{ seance.capacite }}
+                    <div class="jauge"><span style="width: {{ seance.capacite ? (100 * inscrits / seance.capacite)|round : 0 }}%"></span></div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Membres inscrits</h2>
+    <table class="table">
+        <tbody>
+        {% for reservation in seance.reservations|filter(r => r.statut == 'confirmee') %}
+            <tr>
+                <td>{{ reservation.preparer ? reservation.preparer.prenom ~ ' ' ~ reservation.preparer.nom : '—' }}</td>
+                <td>{{ reservation.preparer ? reservation.preparer.email : '' }}</td>
+            </tr>
+        {% else %}
+            <tr><td colspan="2">Aucun inscrit pour le moment.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="bouton" href="{{ path('app_admin_seance_edit', {'id': seance.id}) }}">Modifier</a>
+    {{ include('admin/seance/_delete_form.html.twig') }}
+
+    <p><a href="{{ path('app_admin_seance_index') }}">← Retour à la liste</a></p>
+</div>
+{% endblock %}

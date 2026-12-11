@@ -1,0 +1,5 @@
+<form method="post" action="{{ path('app_admin_seance_delete', {'id': seance.id}) }}"
+      onsubmit="return confirm('Supprimer cette séance ? Les réservations associées seront aussi perdues.');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ seance.id) }}">
+    <button class="bouton bouton-danger">Supprimer la séance</button>
+</form>

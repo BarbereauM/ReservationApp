@@ -16,9 +16,6 @@ class Seance
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column]
-    private ?int $id_seance = null;
-
     #[ORM\Column(type: Types::DATE_MUTABLE)]
     private ?\DateTime $date_debut = null;
 
@@ -29,9 +26,9 @@ class Seance
     private ?int $capacite = null;
 
     #[ORM\Column]
-    private ?bool $statut = null;
+    private ?bool $statut = true;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
     private ?string $motif_annulation = null;
 
     #[ORM\ManyToOne(inversedBy: 'seances')]
@@ -121,7 +118,7 @@ class Seance
         return $this->motif_annulation;
     }
 
-    public function setMotifAnnulation(string $motif_annulation): static
+    public function setMotifAnnulation(?string $motif_annulation): static
     {
         $this->motif_annulation = $motif_annulation;
 

@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier la séance{% endblock %}
+
+{% block body %}
+<div class="page">
+    <h1>Modifier la séance</h1>
+
+    {{ include('admin/seance/_form.html.twig', {'button_label': 'Enregistrer les modifications'}) }}
+
+    <hr>
+    {{ include('admin/seance/_delete_form.html.twig') }}
+
+    <p><a href="{{ path('app_admin_seance_index') }}">← Retour à la liste</a></p>
+</div>
+{% endblock %}

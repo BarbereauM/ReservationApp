@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvelle activité{% endblock %}
+
+{% block body %}
+<div class="page">
+    <h1>Nouvelle activité</h1>
+
+    {{ include('admin/activite/_form.html.twig') }}
+
+    <p><a href="{{ path('app_admin_activite_index') }}">← Retour à la liste</a></p>
+</div>
+{% endblock %}

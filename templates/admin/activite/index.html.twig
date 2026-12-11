@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activités{% endblock %}
+
+{% block body %}
+<div class="page">
+    <h1>Activités</h1>
+
+    <a class="bouton" href="{{ path('app_admin_activite_new') }}">+ Nouvelle activité</a>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Type</th>
+                <th>Niveau</th>
+                <th>Places</th>
+                <th>Prix</th>
+                <th>Durée</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for activite in activites %}
+            <tr>
+                <td>{{ activite.nom }}</td>
+                <td><span class="badge">{{ activite.type }}</span></td>
+                <td>{{ activite.niveau }}</td>
+                <td>{{ activite.capaciteMax }}</td>
+                <td>{{ activite.prix|number_format(2, ',', ' ') }} €</td>
+                <td>{{ activite.duree }} min</td>
+                <td>
+                    <a class="bouton bouton-secondaire bouton-petit" href="{{ path('app_admin_activite_show', {'id': activite.id}) }}">Voir</a>
+                    <a class="bouton bouton-secondaire bouton-petit" href="{{ path('app_admin_activite_edit', {'id': activite.id}) }}">Modifier</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">Aucune activité pour le moment.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

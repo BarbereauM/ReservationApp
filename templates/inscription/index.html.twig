@@ -3,43 +3,21 @@
 {% block title %}Inscription{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-</style>
-
 <div class="example-wrapper">
     <h1>Inscription</h1>
 
     {% for message in app.flashes('success') %}
-        <div style="color: green; margin-bottom: 1em;">{{ message }}</div>
+        <div class="alert alert-success">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div class="alert alert-danger">{{ message }}</div>
     {% endfor %}
 
     {{ form_start(form) }}
         {{ form_widget(form) }}
-        <button type="submit">S'inscrire</button>
+        <button type="submit" class="bouton">S'inscrire</button>
     {{ form_end(form) }}
 
-    {% for message in app.flashes('success') %}
-        <div class="alert alert-info">
-            {{ message }}
-        </div>
-    {% endfor %}
-
-    {% for message in app.flashes('error') %}
-        <div class="alert alert-info">
-            {{ message }}
-        </div>
-    {% endfor %}
-
-</div>
-<div id="platine" class="platine" data-turbo-permanent aria-hidden="true"
-     data-pochettes="{{ [
-         asset('images/vinyles/vinyle1.jpg'),
-         asset('images/vinyles/vinyle2.jpg'),
-         asset('images/vinyles/vinyle3.jpg'),
-     ]|json_encode|e('html_attr') }}">
-    <div class="disque">
-        <div class="etiquette"></div>
-    </div>
+    <p>Déjà inscrit ? <a href="{{ path('app_login') }}">Se connecter</a></p>
 </div>
 {% endblock %}
