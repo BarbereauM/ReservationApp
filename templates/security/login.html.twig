@@ -1,19 +1,141 @@
 {% extends 'base.html.twig' %}
 
+{% block title %}Connexion{% endblock %}
+
 {% block body %}
-<form method="post">
-    {% if error %}
-        <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
-    {% endif %}
+<style>
+    .auth-page {
+        min-height: calc(100vh - 80px);
+        display: grid;
+        place-items: center;
+        padding: 2rem 1rem;
+        position: relative;
+        z-index: 10;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
 
-    <label for="username">Email</label>
-    <input type="email" id="username" name="_username" value="{{ last_username }}" required autofocus>
+    .auth-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 2rem;
+        background: rgba(24, 24, 27, 0.88);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        color: #f4f4f5;
+    }
 
-    <label for="password">Mot de passe</label>
-    <input type="password" id="password" name="_password" required>
+    .auth-card h1 {
+        margin: 0 0 1.5rem;
+        font-size: 1.65rem;
+        font-weight: 700;
+        text-align: center;
+    }
 
-    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+        margin-bottom: 1.15rem;
+    }
 
-    <button type="submit">Se connecter</button>
-</form>
+    .auth-card label {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #d4d4d8;
+    }
+
+    .auth-card input[type="email"],
+    .auth-card input[type="password"] {
+        width: 100%;
+        padding: 0.7rem 0.85rem;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: rgba(255, 255, 255, 0.06);
+        color: #ffffff;
+        font-size: 0.95rem;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .auth-card input:focus {
+        outline: none;
+        border-color: #f59e0b;
+        box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 0.5rem;
+        padding: 0.8rem 1.2rem;
+        border: none;
+        border-radius: 10px;
+        background: #f59e0b;
+        color: #18181b;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-submit:hover {
+        background: #fbbf24;
+        transform: translateY(-1px);
+    }
+
+    .alert-danger {
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        margin-bottom: 1.25rem;
+        font-size: 0.9rem;
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.4);
+        color: #fca5a5;
+    }
+
+    .auth-footer {
+        margin-top: 1.25rem;
+        text-align: center;
+        font-size: 0.88rem;
+        color: #a1a1aa;
+    }
+
+    .auth-footer a {
+        color: #f59e0b;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="auth-page">
+    <div class="auth-card">
+        <h1>Connexion</h1>
+
+        {% if error %}
+            <div class="alert-danger">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            <div class="form-group">
+                <label for="username">Email</label>
+                <input type="email" id="username" name="_username" value="{{ last_username }}" autocomplete="email" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="_password" autocomplete="current-password" required>
+            </div>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+            <button type="submit" class="btn-submit">Se connecter</button>
+        </form>
+    </div>
+</div>
 {% endblock %}

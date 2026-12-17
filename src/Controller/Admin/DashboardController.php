@@ -46,7 +46,13 @@ class DashboardController extends AbstractDashboardController
         // Liens vers vos CRUD (remplacez par vos propres entités)
         yield MenuItem::linkTo(ReservationCrudController::class, 'Réservations', 'fas fa-calendar-check')
             ->setAction(Action::INDEX);
-        yield MenuItem::linkTo(UserCrudController::class, 'Utilisateurs', 'fas fa-users')
+        yield MenuItem::linkTo(UtilisateurCrudController::class, 'Utilisateurs', 'fas fa-users')
+            ->setAction(Action::INDEX);
+        yield MenuItem::linkTo(EntraineurCrudController::class, 'Entraineurs', 'fas fa-chalkboard-user')
+            ->setAction(Action::INDEX);
+        yield MenuItem::linkTo(ActiviteCrudController::class, 'Activite', 'fas fa-dumbbell')
+            ->setAction(Action::INDEX);
+        yield MenuItem::linkTo(SeanceCrudController::class, 'Seance', 'fas fa-clock')
             ->setAction(Action::INDEX);
 
         // Lien vers le site public
