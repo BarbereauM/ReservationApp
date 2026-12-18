@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Activités{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+{% for activite in activites %}
+    <div class="carte-activite">
+        <h2>{{ activite.nom }}</h2>
+        <p>{{ activite.description }}</p>
+        <p>
+            <span class="badge">{{ activite.type|capitalize }}</span>
+            {{ activite.niveau|capitalize }} · {{ activite.duree }} min · {{ activite.prix|number_format(2, ',', ' ') }} €
+        </p>
+        <a class="bouton bouton-petit" href="{{ path('app_activite_show', {id: activite.id}) }}">Voir les séances</a>
+    </div>
+{% else %}
+    Aucune activité.
+{% endfor %}
+{% endblock %}

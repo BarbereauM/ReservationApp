@@ -1,0 +1,49 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ activite.nom }}{% endblock %}
+
+{% block body %}
+<div class="page">
+    <p><a href="{{ path('app_activites') }}">← Toutes les activités</a></p>
+
+    <h1>{{ activite.nom }}</h1>
+    {% for message in app.flashes('success') %}<div class="alert alert-success">{{ message }}</div>{% endfor %}
+    {% for message in app.flashes('error') %}<div class="alert alert-danger">{{ message }}</div>{% endfor %}
+    <p>{{ activite.description }}</p>
+
+    <h2>Séances</h2>
+    <table>
+        <thead>
+            <tr><th>Date</th><th>Entraîneur</th><th>Places</th><th>Nom</th></tr>
+        </thead>
+        <tbody>
+        {% for seance in activite.seances|filter(s => s.statut)|sort((a, b) => a.dateDebut <=> b.dateDebut) %}
+            {% set inscrits = seance.reservations|filter(r => r.statut == 'confirmee')|length %}
+            <tr>
+                <td>{{ seance.dateDebut|date('d/m/Y') }}</td>
+                <td>{{ seance.animer and seance.animer.etre ? seance.animer.etre.prenom ~ ' ' ~ seance.animer.etre.nom : '—' }}</td>
+                <td>
+                    {% if inscrits < seance.capacite %}
+                        {{ seance.capacite - inscrits }} place(s) sur {{ seance.capacite }}
+                    {% else %}
+                        <span class="badge badge-complet">Complet</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not app.user %}
+                        <a class="bouton bouton-petit" href="{{ path('app_login') }}">Se connecter pour réserver</a>
+                    {% elseif inscrits < seance.capacite %}
+                        <form method="post" action="{{ path('app_reserver', {id: seance.id}) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('reserver' ~ seance.id) }}">
+                            <button class="bouton bouton-petit">Réserver</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% else %}
+            <tr><td colspan="4">Aucune séance prévue.</td></tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

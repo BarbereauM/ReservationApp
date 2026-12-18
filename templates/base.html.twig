@@ -10,12 +10,21 @@
     </head>
     <body>
         <header class="nav-principale">
-            <a class="logo" href="{{ path('app_admin_activite_index') }}">Centre<strong>Sportif</strong></a>
             <nav>
-                <a href="{{ path('app_admin_activite_index') }}">Activités</a>
-                <a href="{{ path('app_admin_seance_index') }}">Séances</a>
-                <a class="bouton bouton-petit" href="{{ path('app_inscription') }}">S'inscrire</a>
-            </nav> 
+                <a href="{{ path('app_activites') }}">Activités</a>
+                <a href="{{ path('app_seances') }}">Séances</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_admin_activite_index') }}">Gérer les activités</a>
+                    <a href="{{ path('app_admin_seance_index') }}">Gérer les séances</a>
+                {% endif %}
+
+                {% if app.user %}
+                    <a href="{{ path('app_logout') }}">Déconnexion</a>
+                {% else %}
+                    <a href="{{ path('app_login') }}">Connexion</a>
+                    <a class="bouton bouton-petit" href="{{ path('app_inscription') }}">S'inscrire</a>
+                {% endif %}
+            </nav>
         </header>
 
         <main>
